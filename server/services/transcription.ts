@@ -104,7 +104,8 @@ export function getAudioDuration(audioFilePath: string): number {
 }
 
 export function validateAudioFile(filePath: string): boolean {
-  const allowedExtensions = ['.mp3', '.wav', '.m4a', '.mp4', '.webm'];
+  const allowedExtensions = ['.mp3', '.wav', '.m4a', '.mp4', '.webm', '.ogg'];
   const ext = path.extname(filePath).toLowerCase();
+  console.log('Validating file:', { filePath, ext, allowed: allowedExtensions.includes(ext) });
   return allowedExtensions.includes(ext);
 }

@@ -13,19 +13,35 @@ import {
 
 // Configure multer for file uploads
 const upload = multer({
-  dest: 'uploads/',
+  storage: multer.diskStorage({
+    destination: 'uploads/',
+    filename: (req, file, cb) => {
+      // Keep original extension for easier processing
+      const ext = path.extname(file.originalname);
+      const name = path.basename(file.originalname, ext);
+      const timestamp = Date.now();
+      cb(null, `${name}-${timestamp}${ext}`);
+    }
+  }),
   limits: {
     fileSize: 500 * 1024 * 1024, // 500MB limit
   },
   fileFilter: (req, file, cb) => {
     const allowedMimes = [
       'audio/mpeg', 'audio/wav', 'audio/mp4', 'audio/m4a', 
-      'video/mp4', 'audio/webm'
+      'video/mp4', 'audio/webm', 'audio/ogg'
     ];
+    
+    console.log('File upload attempt:', {
+      originalname: file.originalname,
+      mimetype: file.mimetype,
+      size: file.size
+    });
+    
     if (allowedMimes.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('Invalid file type. Only audio and video files are allowed.'));
+      cb(new Error(`Invalid file type: ${file.mimetype}. Only audio and video files are allowed.`));
     }
   }
 });
@@ -80,10 +96,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const { title, description } = req.body;
       
+      // Validate file (now that we properly store files with extensions)
       if (!validateAudioFile(req.file.path)) {
         fs.unlinkSync(req.file.path); // Clean up invalid file
-        return res.status(400).json({ error: "Invalid audio file format" });
+        return res.status(400).json({ error: "Invalid audio file format. Supported formats: .mp3, .wav, .m4a, .mp4, .webm, .ogg" });
       }
+      
+      console.log('File validation passed:', {
+        originalname: req.file.originalname,
+        storedPath: req.file.path,
+        mimetype: req.file.mimetype
+      });
 
       // Create meeting record
       const meetingData = insertMeetingSchema.parse({
