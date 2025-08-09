@@ -35,8 +35,8 @@ export const summaries = pgTable("summaries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   meetingId: varchar("meeting_id").notNull().references(() => meetings.id),
   content: text("content").notNull(),
-  keyPoints: json("key_points").$type<string[]>().default([]),
-  decisions: json("decisions").$type<string[]>().default([]),
+  keyPoints: json("key_points").$type<string[]>(),
+  decisions: json("decisions").$type<string[]>(),
   createdAt: timestamp("created_at").default(sql`now()`).notNull(),
 });
 

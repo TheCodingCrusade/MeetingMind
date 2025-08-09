@@ -102,8 +102,8 @@ export class DatabaseStorage implements IStorage {
   async createSummary(summary: InsertSummary): Promise<Summary> {
     const summaryData = {
       ...summary,
-      keyPoints: summary.keyPoints || [],
-      decisions: summary.decisions || []
+      keyPoints: summary.keyPoints as string[] || [],
+      decisions: summary.decisions as string[] || []
     };
     const [newSummary] = await db.insert(summaries).values(summaryData).returning();
     return newSummary;

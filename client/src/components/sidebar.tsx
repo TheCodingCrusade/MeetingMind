@@ -30,18 +30,18 @@ export default function Sidebar() {
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
-            <Link key={item.path} href={item.path}>
-              <div
-                className={`flex items-center space-x-3 px-3 py-2 rounded-lg font-medium transition-colors cursor-pointer ${
-                  item.active
-                    ? "bg-brand-blue bg-opacity-10 text-brand-blue"
-                    : "text-gray-600 hover:bg-gray-50"
-                }`}
-                data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                <Icon className="w-5 h-5" />
-                <span>{item.label}</span>
-              </div>
+            <Link 
+              key={item.path} 
+              href={item.path}
+              className={`flex items-center space-x-3 px-3 py-2 rounded-lg font-medium transition-colors cursor-pointer ${
+                item.active
+                  ? "bg-brand-blue bg-opacity-10 text-brand-blue"
+                  : "text-gray-600 hover:bg-gray-50"
+              }`}
+              data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+            >
+              <Icon className="w-5 h-5" />
+              <span>{item.label}</span>
             </Link>
           );
         })}
@@ -49,14 +49,13 @@ export default function Sidebar() {
 
       {/* Settings and User */}
       <div className="p-4 border-t border-gray-100">
-        <Link href="/settings">
-          <div
-            className="flex items-center space-x-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
-            data-testid="nav-settings"
-          >
-            <Settings className="w-5 h-5" />
-            <span>Settings</span>
-          </div>
+        <Link 
+          href="/settings"
+          className="flex items-center space-x-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+          data-testid="nav-settings"
+        >
+          <Settings className="w-5 h-5" />
+          <span>Settings</span>
         </Link>
         <div className="flex items-center space-x-3 px-3 py-3 mt-2">
           <div className="w-8 h-8 bg-brand-blue rounded-full flex items-center justify-center">
